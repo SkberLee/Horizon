@@ -69,6 +69,9 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+      - name: Remove Cayman maintainer attribution from this fork
+        run: |
+          find _site -type f -name '*.html' -exec sed -i '/^[[:space:]]*<span class="site-footer-owner">.*<\/span>[[:space:]]*$/d' {} +
       - uses: actions/upload-pages-artifact@v3
   deploy:
     needs: build
