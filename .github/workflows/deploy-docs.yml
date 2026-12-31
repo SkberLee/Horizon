@@ -41,11 +41,11 @@ jobs:
       - name: Generate Chinese briefing
         if: github.event_name != 'push'
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
         run: |
-          if [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "::warning::DEEPSEEK_API_KEY is missing. Publishing the archive only."
-            exit 0
+          if [ -z "$MINIMAX_API_KEY" ]; then
+            echo "::error::Set MINIMAX_API_KEY in repository Actions secrets before generating a briefing."
+            exit 1
           fi
           cp data/config.github.json data/config.json
           uv run --frozen horizon --hours 24
