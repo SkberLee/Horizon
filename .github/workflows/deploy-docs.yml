@@ -71,8 +71,11 @@ jobs:
           destination: ./_site
       - name: Remove Cayman maintainer attribution from this fork
         run: |
-          find _site -type f -name '*.html' -exec sed -i '/^[[:space:]]*<span class="site-footer-owner">.*<\/span>[[:space:]]*$/d' {} +
+          cp -R _site _publish
+          find _publish -type f -name '*.html' -exec sed -i '/^[[:space:]]*<span class="site-footer-owner">.*<\/span>[[:space:]]*$/d' {} +
       - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_publish
   deploy:
     needs: build
     runs-on: ubuntu-latest
