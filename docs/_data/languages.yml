@@ -16,9 +16,9 @@
   switcher: 选择语言
   feed: feed-zh.xml
   home:
-    intro: "欢迎来到 [Horizon](https://github.com/thysrael/Horizon)，一个 AI 驱动的信息聚合系统。"
-    docs: 文档
-    digest: 每日速递
+    intro: "早上好！这里收录了我每天关注的新工具、新研究和市场动态，由 [Horizon](https://github.com/Thysrael/Horizon) 自动整理。"
+    docs: 关于 Horizon
+    digest: 晨读归档
     subscribe: 订阅中文
     empty: 暂无内容
     links:

@@ -59,6 +59,12 @@ jobs:
           keep_files: true
           publish_branch: gh-pages
           enable_jekyll: true
+      - name: Brand archived and new Chinese posts for the website
+        run: |
+          shopt -s nullglob
+          for post in docs/_posts/*-summary-zh.md; do
+            sed -Ei '3s/^title: "Horizon Summary: ([0-9-]+) \(ZH\)"$/title: "晨读清单 · \1"/' "$post"
+          done
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
