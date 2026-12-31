@@ -168,7 +168,7 @@ class ContentEnricher:
         ) -> tuple[str, Optional[Exception]]:
             async with semaphore:
                 try:
-                    await self._enrich_item(item)
+                    await asyncio.wait_for(self._enrich_item(item), timeout=180)
                 except AIProviderUnavailableError:
                     raise
                 except Exception as exc:
@@ -176,6 +176,7 @@ class ContentEnricher:
                     return item.id, exc
                 finally:
                     progress.advance(task_id)
+                    logger.info("Finished enrichment attempt for %s", item.id)
             return item.id, None
 
         with Progress(

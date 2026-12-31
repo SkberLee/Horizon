@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: horizon-pages
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, '[generate]') }}
 
 jobs:
   build:
@@ -31,15 +31,16 @@ jobs:
           mkdir -p docs/downloads
           git archive --format=zip --prefix=horizon/ --add-file=LICENSE --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[generate]'))
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@v6
-        if: github.event_name != 'push'
+        if: (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[generate]'))
         with:
           version: '0.11.26'
       - name: Generate Chinese briefing
-        if: github.event_name != 'push'
+        timeout-minutes: 15
+        if: (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[generate]'))
         env:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
         run: |
@@ -48,10 +49,10 @@ jobs:
             exit 1
           fi
           cp data/config.github.json data/config.json
-          uv run --frozen horizon --hours 24
+          uv run --frozen horizon --hours 24 --log-level INFO
       - run: bash scripts/pages-language-index.sh
       - uses: peaceiris/actions-gh-pages@v4
-        if: github.event_name != 'push' && hashFiles('docs/_posts/*.md') != ''
+        if: (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[generate]')) && hashFiles('docs/_posts/*.md') != ''
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs
