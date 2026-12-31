@@ -897,6 +897,7 @@ class CollectionConfig(BaseModel):
 
     # Positivity is collection_hours(), applied once before a run. This field
     # stores the configured number and does not check it again.
+    exclude_politics: bool = False
     time_window_hours: int = 24
 
     @field_validator("time_window_hours", mode="before")

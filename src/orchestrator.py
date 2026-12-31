@@ -22,6 +22,7 @@ from .processing import ProfileRegistry, deduplication, filtering
 from .processing.filtering import BalancedDigestResult
 from .processing.selection import DigestSelector, FilteringPipelineResult
 from .processing.tools import ToolRegistry
+from .processing.editorial import screen_items
 
 
 class HorizonOrchestrator:
@@ -99,6 +100,9 @@ class HorizonOrchestrator:
             if report.status == "failure":
                 raise RuntimeError(report.failure_message())
 
+            screen = self.config.collection.exclude_politics
+            if screen:
+                merged_items = screen_items(merged_items)
             if not merged_items:
                 summary.finish()
                 return
@@ -107,6 +111,8 @@ class HorizonOrchestrator:
             scored = sum(filtering.score_of(item) >= 0 for item in analyzed_items)
             summary.batch("Analysis", scored, len(merged_items))
 
+            if screen:
+                analyzed_items = screen_items(analyzed_items)
             selected = await self.select_digest_items(analyzed_items)
             summary.add("Selection", f"{len(selected.items):,} selected")
             self._print_selection(selected.items)
@@ -119,7 +125,7 @@ class HorizonOrchestrator:
                 )
 
             published = await self.publisher.publish(
-                selected.items,
+                screen_items(selected.items) if screen else selected.items,
                 total_fetched=report.total_fetched,
                 date=started_at.date().isoformat(),
             )

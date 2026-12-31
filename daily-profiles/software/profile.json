@@ -1,0 +1,20 @@
+{
+  "id": "software",
+  "name": "开源项目与实用软件",
+  "display_names": {
+    "zh": "开源项目与实用软件"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      }
+    ]
+  }
+}

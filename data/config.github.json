@@ -14,19 +14,23 @@
     "enrichment_concurrency": 5
   },
   "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "profiles_dir": "daily-profiles",
+    "default_profile": "software",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
+      "ai-news": {
+        "threshold": 6,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "software": {
+        "threshold": 6,
+        "topic_dedup": true
       },
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "science-news": {
+        "threshold": 6,
         "topic_dedup": true
       }
     }
@@ -37,41 +41,47 @@
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
         "type": "repo_releases",
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
         "type": "repo_releases",
         "owner": "sgl-project",
         "repo": "sglang",
         "enabled": true,
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
         "type": "repo_releases",
         "owner": "triton-lang",
         "repo": "triton",
         "enabled": true,
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
         "type": "trending",
         "enabled": true,
         "category": "github-trending",
-        "profile": "tech-news"
+        "profile": [
+          "ai-news",
+          "software"
+        ]
       }
     ],
     "hackernews": {
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 150,
-      "profile": "tech-news"
+      "profile": [
+        "ai-news",
+        "software"
+      ]
     },
     "rss": [
       {
@@ -79,14 +89,14 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
         "category": "llm-inference",
-        "profile": "tech-blog",
+        "profile": "ai-news",
         "content_extractor": "trafilatura"
       },
       {
@@ -94,15 +104,7 @@
         "url": "https://www.seangoedecke.com/rss.xml",
         "enabled": true,
         "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": false,
-        "category": "finance",
-        "profile": "finance-news",
+        "profile": "software",
         "content_extractor": "trafilatura"
       },
       {
@@ -110,69 +112,79 @@
         "url": "https://newsletter.semianalysis.com/feed",
         "enabled": true,
         "category": "semiconductors",
-        "profile": "tech-news"
+        "profile": "ai-news"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": false,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "name": "MarketWatch",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "profile": "finance-news"
+      },
+      {
+        "name": "Quanta Magazine",
+        "url": "https://www.quantamagazine.org/feed/",
+        "profile": "science-news"
+      },
+      {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/feed/",
+        "profile": "science-news"
+      },
+      {
+        "name": "Nature",
+        "url": "https://www.nature.com/nature.rss",
+        "profile": "science-news"
       }
     ],
     "reddit": {
-      "enabled": false,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
+      "enabled": false
     },
     "telegram": {
-      "enabled": false,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": [
-            "tech-news",
-            "finance-news"
-          ]
-        }
-      ]
+      "enabled": false
     }
   },
   "collection": {
-    "time_window_hours": 24
+    "time_window_hours": 24,
+    "exclude_politics": true
   },
   "digest": {
-    "max_items": null,
+    "max_items": 17,
+    "group_by": "profile",
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-news",
+      "software",
+      "finance-news",
+      "science-news"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
+    "category_groups": {
+      "ai-news": {
+        "name": "AI 前沿",
+        "categories": [
+          "ai-news"
+        ],
+        "limit": 5
+      },
+      "software": {
+        "name": "开源项目与实用软件",
+        "categories": [
+          "software"
+        ],
+        "limit": 5
+      },
+      "finance-news": {
+        "name": "财经与投资",
+        "categories": [
+          "finance-news"
+        ],
+        "limit": 5
+      },
+      "science-news": {
+        "name": "科学新发现",
+        "categories": [
+          "science-news"
+        ],
+        "limit": 2
+      }
+    }
   },
   "webhook": {
     "enabled": false,

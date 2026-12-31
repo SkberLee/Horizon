@@ -1,0 +1,1 @@
+Write a precise localized title and a summary of 2-4 sentences based only on the source. Include the key finding, relevant numbers, limitations and practical significance. No recommendations or speculation. If political context emerges or eligibility is uncertain, return exclude-politics as the summary so the entire item is discarded.

@@ -1,0 +1,20 @@
+{
+  "id": "finance-news",
+  "name": "财经与投资",
+  "display_names": {
+    "zh": "财经与投资"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      }
+    ]
+  }
+}
