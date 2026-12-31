@@ -1,9 +1,7 @@
 ---
 layout: default
-title: 中文日报
+title: SkberLee 的晨读清单
 ---
-
-# Horizon
 
 {% comment %}
   One section per language that has published posts, in the order of

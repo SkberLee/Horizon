@@ -13,12 +13,6 @@
 {% if meta -%}
 {{ meta.home.intro }}
 
-## {{ meta.home.docs }}
-
-{% for link in meta.home.links -%}
-- [{{ link.title }}]({{ link.url | relative_url }}) — {{ link.note }}
-{% endfor %}
-
 ## {{ meta.home.digest }}{% if meta.feed %} <a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">{% include rss-icon.html %}</a>{% endif %}
 {% else -%}
 ## {{ name }}
@@ -30,5 +24,13 @@
   <li><em>{{ meta.home.empty | default: "—" }}</em></li>
 {%- endfor %}
 </ul>
+
+{% if meta %}
+## {{ meta.home.docs }}
+
+{% for link in meta.home.links -%}
+- [{{ link.title }}]({{ link.url | relative_url }}) — {{ link.note }}
+{% endfor %}
+{% endif %}
 
 </div>
