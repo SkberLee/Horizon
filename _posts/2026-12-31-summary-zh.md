@@ -6,204 +6,146 @@ lang: "zh"
 ---
 
 {% raw %}
-> 从 25 条内容中筛选出 10 条重要资讯。
+> 从 42 条内容中筛选出 9 条重要资讯。
 
 ---
 
-**科技新闻**
-1. [NIST 密码算法迁移路线图](#item-tech-news-1) ⭐️ 8.0/10
-2. [VoxCPM2：无 tokenizer 的多语言语音生成](#item-tech-news-2) ⭐️ 7.0/10
-3. [RAGFlow 登上 GitHub 日趋势榜](#item-tech-news-3) ⭐️ 7.0/10
-4. [MinerU 登上 GitHub 日趋势榜](#item-tech-news-4) ⭐️ 7.0/10
-5. [nv-uefi-unlocker：UEFI 阶段解锁 NVIDIA GPU](#item-tech-news-5) ⭐️ 7.0/10
-6. [Ladybird 浏览器引擎发布 Windows Alpha](#item-tech-news-6) ⭐️ 7.0/10
-7. [USB-C 充电互操作性的技术根源](#item-tech-news-7) ⭐️ 7.0/10
-8. [LLM 工作原理：直观视觉指南](#item-tech-news-8) ⭐️ 7.0/10
-9. [美国政府发布后量子密码迁移后续联合声明](#item-tech-news-9) ⭐️ 7.0/10
-10. [40C3：通过转义序列识别终端模拟器](#item-tech-news-10) ⭐️ 7.0/10
+**AI 前沿**
+1. [mattpocock/skills：面向工程师的 Agent 技能仓库](#item-ai-news-1) ⭐️ 6.0/10
+2. [OpenBMB VoxCPM2：面向多语种语音生成与声音克隆的 TTS 项目](#item-ai-news-2) ⭐️ 6.0/10
+3. [大型语言模型如何运作：直观可视化指南](#item-ai-news-3) ⭐️ 6.0/10
+
+**开源项目与实用软件**
+1. [MinerU：将复杂文档转换为 LLM 就绪的 Markdown 与 JSON](#item-software-1) ⭐️ 8.0/10
+2. [Cursor 官方插件规范与插件仓库](#item-software-2) ⭐️ 7.0/10
+3. [Agent Sprite Forge：用 Python 代理技能生成浏览器可玩的 2D 游戏](#item-software-3) ⭐️ 7.0/10
+4. [Impeccable：面向编码代理的设计质量控制工具包](#item-software-4) ⭐️ 7.0/10
+5. [RAGFlow 登顶 GitHub 日趋势榜，累计获 97,250 个 Star](#item-software-5) ⭐️ 7.0/10
+
+**科学新发现**
+1. [TB 26-11：用于高氧环境的机织织物](#item-science-news-1) ⭐️ 6.0/10
 
 ---
 
-## 科技新闻
+## AI 前沿
 
-<a id="item-tech-news-1"></a>
-### [NIST 密码算法迁移路线图](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 8.0/10
+<a id="item-ai-news-1"></a>
+### [mattpocock/skills：面向工程师的 Agent 技能仓库](https://github.com/mattpocock/skills) ⭐️ 6.0/10
 
-NIST 的“密码算法过渡”项目聚焦后量子密码迁移，面向需要调整公钥算法、密钥和协议实现的安全开发与运维团队。现有条目称路线图包含更积极的“全面转向后量子”时间表，但未附项目正文，因此无法核实具体截止日期、受影响标准或 SSH、JWT 等协议的替换要求。讨论中引用的“2028 年 12 月 31 日后弃用 RSA 及 P-384 以上椭圆曲线”也只能视为评论者转述，不能当作已核实的项目条款。
+mattpocock/skills 是一个以 Shell 编写、面向工程师的 Agent 技能集合，内容直接取自作者的 .agents 目录。该仓库在 GitHub 每日趋势榜中获得 362,514 个总星标和当日 1,689 个星标，反映出较高关注度。这些技能可用于复用编码代理工作流，但现有元数据未说明各项具体能力，且没有社区评论，因此无法据此判断其覆盖范围或实际效果。
 
-hackernews · jacobedawson · 12月30日 22:47 · [社区讨论](https://news.ycombinator.com/item?id=51125724)
+github · mattpocock · 12月31日 02:27
 {: .source-line}
 
-**「后量子迁移涉及哪些变化」** 理解这项迁移，需要区分现有公钥算法与后量子算法：后者依赖量子计算机难以高效求解的数学问题，以降低未来量子攻击风险。实际迁移通常还会牵涉密钥格式、协议协商、硬件支持和遗留系统兼容，而不只是替换算法名称；当前材料未提供这些实施细节。
-
-**「开发团队需核对算法依赖」** 开发与运维团队应盘点 SSH、JWT 及其他依赖 RSA 或椭圆曲线的组件，并在确定密钥生成、签名验证和协议兼容方案前核对官方路线图。现有材料没有给出可执行的算法清单或迁移期限，直接依据讨论区猜测切换算法可能造成互操作或部署风险。
-
-**「时间表合理性引发分歧」** 有评论者认为本次唯一显著变化是更激进地要求全面转向后量子算法；另一位则质疑到 2028 年 12 月 31 日后才弃用某些传统算法的时间线太长。另有评论猜测 256 位椭圆曲线的突破属于经典攻击并借机推动后量子迁移，但该说法未获材料证实；关于 SSH 密钥和 JWT 应选何种算法，讨论中也没有形成答案。
-
-**标签**: `#post-quantum cryptography`, `#cryptographic standards`, `#NIST`, `#SSH security`
+**标签**: `#ai-developer-tools`, `#agent-skills`, `#coding-agents`, `#github`, `#shell`
 {: .tag-line}
 
 ---
 
-<a id="item-tech-news-2"></a>
-### [VoxCPM2：无 tokenizer 的多语言语音生成](https://github.com/OpenBMB/VoxCPM) ⭐️ 7.0/10
+<a id="item-ai-news-2"></a>
+### [OpenBMB VoxCPM2：面向多语种语音生成与声音克隆的 TTS 项目](https://github.com/OpenBMB/VoxCPM) ⭐️ 6.0/10
 
-OpenBMB/VoxCPM 登上 GitHub 每日趋势榜，仓库将项目描述为“VoxCPM2：Tokenizer-Free TTS”，面向多语言语音生成、创意声音设计和逼真声音克隆场景。仓库使用 Python；榜单记录为 46,769 个累计 stars、当日 495 个新增 stars。当前条目未提供基准测试、实现细节或生产就绪证据，因此上述能力应视为仓库宣称，尚不能视为已经独立验证的效果。
+OpenBMB 的 VoxCPM2 是一个基于 Python 的无分词器文本转语音（TTS）项目，聚焦多语种语音生成、创意声音设计和逼真声音克隆。该仓库累计获得 46,778 个 Star，今日新增 495 个 Star，显示出较高的社区关注度。来源未提供评测基准、性能数据或实现细节，且没有社区评论，因此无法据此判断生成质量、速度或实际可用性。
 
-github · OpenBMB · 12月31日 02:13
+github · OpenBMB · 12月31日 02:27
 {: .source-line}
 
-**「仓库定位与技术证据」** “tokenizer-free”是仓库对 VoxCPM2 技术路线的定位，而不是条目中已经过测试验证的性能结论。现有材料仅列出多语言语音生成、创意声音设计和声音克隆等目标，未解释其架构、训练方法、模型规模、语言覆盖范围或评测方式。
-
-**「高关注度不等于生产就绪」** 46,769 个累计 stars 和单日 495 个新增 stars 表明该仓库获得了很高的 GitHub 关注，但关注度不能替代可复现性、兼容性或生产成熟度判断。计划采用该 Python 项目的开发者应先核查安装与依赖、模型可用性、支持语言、许可证和评测结果；这些信息在当前条目中均未给出。
-
-**标签**: `#text-to-speech`, `#speech generation`, `#multilingual AI`, `#voice cloning`, `#Python`
+**标签**: `#text-to-speech`, `#multilingual-speech`, `#speech-generation`, `#voice-design`, `#voice-cloning`, `#python`
 {: .tag-line}
 
 ---
 
-<a id="item-tech-news-3"></a>
-### [RAGFlow 登上 GitHub 日趋势榜](https://github.com/infiniflow/ragflow) ⭐️ 7.0/10
+<a id="item-ai-news-3"></a>
+### [大型语言模型如何运作：直观可视化指南](https://www.jonathanlhuang.com/llms/) ⭐️ 6.0/10
 
-infiniflow/ragflow 进入 GitHub 每日趋势榜，仓库累计获得 97,245 个 Star，当天增加 635 个。项目将自身定位为由检索增强生成（RAG）引擎演进而来的“智能体原生数据库”和上下文基础设施，仓库标注的编程语言为 Go。该条目仅确认了趋势榜表现，未提供新版本、功能发布、性能基准、部署要求或兼容性变化。
-
-github · infiniflow · 12月31日 02:13
-{: .source-line}
-
-**「项目定位」** 从 RAG 引擎发展为上下文基础设施，是该项目当前仓库描述所强调的产品演进方向，其用途围绕为 AI 智能体提供上下文。现有来源没有列出实现这一方向的版本记录或可验证的技术指标。
-
-**「选型注意事项」** 开发者在评估 RAGFlow 时，可将当天新增 635 个 Star 视为近期关注度信号，但不能据此推断生产成熟度或性能优劣；由于条目未给出基准测试和发布说明，选型时仍需另行核查。
-
-**标签**: `#retrieval-augmented generation`, `#AI agents`, `#context infrastructure`, `#open source`, `#Go`
-{: .tag-line}
-
----
-
-<a id="item-tech-news-4"></a>
-### [MinerU 登上 GitHub 日趋势榜](https://github.com/opendatalab/MinerU) ⭐️ 7.0/10
-
-opendatalab/MinerU 被列入 GitHub 日趋势榜，面向需要把复杂文档接入 LLM 或智能体工作流的开发者；它是一个开源 Python 仓库，可将 PDF、Office 文档等内容转换为 LLM 可用的 Markdown 或 JSON。2026 年 12 月 31 日的快照显示，该项目共有 89,804 个 Star，当日新增 403 个。来源没有给出解析实现、版本或格式兼容范围，也没有准确率、速度等基准数据，因此这些热度数字不能证明转换质量或实际性能。
-
-github · opendatalab · 12月31日 02:13
-{: .source-line}
-
-**「技术背景」** 这类工具承担的是文档解析与格式转换：先把 PDF、Office 文档中的内容转换为适合 LLM 和下游程序使用的文本或结构化数据。MinerU 将 Markdown 和 JSON 作为面向智能体工作流的输出格式。
-
-**「实际影响」** 开发者可以把 MinerU 接入文档到 LLM 或智能体工作流的处理链路，并以 Markdown 或 JSON 作为转换结果。不过，在用于生产文件前，应使用代表性样本核对内容完整性，因为当前来源没有提供兼容性或性能基准。
-
-**标签**: `#document-parsing`, `#LLM-tooling`, `#agentic-workflows`, `#Python`, `#open-source`
-{: .tag-line}
-
----
-
-<a id="item-tech-news-5"></a>
-### [nv-uefi-unlocker：UEFI 阶段解锁 NVIDIA GPU](https://github.com/physicsdolphin/nv-uefi-unlocker) ⭐️ 7.0/10
-
-physicsdolphin 的 Rust 项目 nv-uefi-unlocker 登上 GitHub 日趋势榜，提供一个在操作系统显卡驱动加载前运行的 UEFI 启动载荷，用于解锁 NVIDIA GPU。项目描述声称其处理流程为“SEC2 scrubber → FWSEC/WPR2 → signed Booter → general-purpose arbitrary-PLM-attack falcgen-payload”，并称已在多数 RTX 20、30、40 系列及 GTX 16 系列上验证，同时面向 Windows、Linux、Hackintosh 和所有 EFI 可启动系统。上述支持范围是仓库维护者的公开声明；当前材料未提供代码审查、安全评估或独立复测，GitHub 热度——总计 6,012 星、当日新增 1,170 星——也不能证明可靠性。
-
-github · physicsdolphin · 12月31日 02:13
-{: .source-line}
-
-**「技术背景」** 该工具把相关操作放在 UEFI 启动阶段，而不是安装或加载操作系统显卡驱动之后，因此其适用条件涉及系统的 EFI 启动能力以及目标 GPU 是否落在声明支持范围内。公开描述中的多阶段载荷链表明它并非单一脚本，但现有材料没有解释各阶段的具体作用、签名来源或安全边界。
-
-**「实际影响」** 对采用 EFI 启动且使用受支持 NVIDIA 显卡的用户，项目声称可在 Windows、Linux 或 Hackintosh 的驱动加载前完成解锁。由于仓库宣称支持“多数”RTX 20、30、40 系列和 GTX 16 系列，却未给出逐型号兼容矩阵，且现有材料未验证安全性，用户不应将“已验证”理解为所有同代型号都有保证；关键或生产设备采用前应先审查代码并在可恢复环境中测试。
-
-**标签**: `#GPU firmware`, `#UEFI`, `#Rust`, `#NVIDIA`, `#open-source tooling`
-{: .tag-line}
-
----
-
-<a id="item-tech-news-6"></a>
-### [Ladybird 浏览器引擎发布 Windows Alpha](https://ladybird.org/posts/windows-alpha/) ⭐️ 7.0/10
-
-Ladybird 浏览器引擎现以 Alpha 版本登陆 Windows，开发者与用户可以开始测试这一独立、非 Chromium 的 Web 平台。此次发布扩大了 Ladybird 的测试、采用及嵌入式后端探索空间，但 Alpha 定位意味着它尚不是面向常规生产使用的稳定版本。现有社区反馈显示，其网站兼容性、渲染性能和资源占用仍需逐项验证。
-
-hackernews · frabjoused · 12月30日 16:50 · [社区讨论](https://news.ycombinator.com/item?id=51120999)
-{: .source-line}
-
-**「独立引擎背景」** Ladybird 是一套从头编写的独立浏览器引擎，而非 Chromium 生态的封装。此次 Windows 版本让开发者能在目标平台上验证其渲染与后端能力，并为非 Chromium Web 技术提供更广的试验入口。
-
-**「试用与兼容性考量」** Windows 用户和需要独立渲染后端的开发团队现在可以试用 Ladybird Alpha，并据此评估自己的站点或应用是否兼容。不过，现有评论未提供明确标注平台和测试方法的 Windows 性能数据；一次社区实测显示，空载约占 112 MB，打开 Google 后约占 204 MB，播放 YouTube 视频时约占 570 MB，打开 5–6 个重站点后约占 1.5 GB，关闭这些站点后回落至约 180 MB，因此部署前仍需自行测量资源成本。
-
-**「社区对嵌入式应用的看法」** 社区最积极的前景判断是，Ladybird 可能成为 Electron、Tauri 之外的可嵌入渲染方案；一名开发者称已在 tgk.dev 中使用 Ladybird 渲染终端 Web 内容，并通过共享内存缓冲区合并到终端。另一位 macOS 测试者称，部分高负载 Canvas 页面和 WASM 乐器比 Chrome 稍慢，其中一个乐器约有 50–100 毫秒的额外延迟，但也认为这一独立引擎的进展令人印象深刻。
-
-**标签**: `#Ladybird`, `#browser engines`, `#Windows`, `#web platform`, `#software engineering`
-{: .tag-line}
-
----
-
-<a id="item-tech-news-7"></a>
-### [USB-C 充电互操作性的技术根源](https://chuck.is/usb-c/) ⭐️ 7.0/10
-
-文章深入拆解 USB-C 充电中“接口相同却无法互充”的原因，重点落在 USB Power Delivery（USB PD）协议协商和标示能力的电阻配置。它梳理了设备、充电器与线缆之间的典型兼容性失效路径，并提供检查相关能力、定位故障环节的诊断思路。对希望精简充电器和线缆组合或排查不充电问题的用户与开发者，其核心提醒是不能只凭 USB-C 外形判断兼容性。
-
-hackernews · speckx · 12月30日 17:21 · [社区讨论](https://news.ycombinator.com/item?id=51121362)
-{: .source-line}
-
-**「背景」** USB-C 统一的是物理连接器，并不会自动让所有充电器、线缆和设备支持相同的供电协议。设备与充电器通过 USB PD 协商能力，而线缆及设备上的电阻配置也参与能力标识，因此外形相同的组合仍可能无法充电。
-
-**「实际影响」** 实际排查应分别核对线缆、端口和设备的支持情况，不能仅凭 USB-C 外形判断。pixelmonkey 推荐 whatcable（macOS）和 usbeehive（Linux，并配有 usbee GNOME 扩展）来查看已连接线缆的能力；jwr 则建议，对不兼容合规 PD 充电器的设备，可尝试短 USB-A 转 USB-C 线并接充电器的 USB-A 端口，但这不是通用方案。
-
-**「社区讨论」** 讨论呈现相反体验：at1as 认为统一外形只是把明显的接口不兼容变成了更难诊断的静默失败，blfr 则看重一套充电器和线缆覆盖多种设备的便利。jwr 特别指出，部分廉价设备的电阻实现可能使其无法使用合规 PD 充电器，凸显了标准接口并不等于一致实现。
-
-**标签**: `#USB-C`, `#USB Power Delivery`, `#hardware interoperability`, `#charging standards`, `#developer tools`
-{: .tag-line}
-
----
-
-<a id="item-tech-news-8"></a>
-### [LLM 工作原理：直观视觉指南](https://www.jonathanlhuang.com/llms/) ⭐️ 7.0/10
-
-Jonathan Huang 发布了《How LLMs work, an intuitive and visual guide》，通过图解梳理 LLM 处理提示词并生成输出的操作顺序，重点帮助读者建立分词（tokenization）和推理（inference）的直觉。文章对“接下来发生什么”演示得较清楚，但没有充分解释模型为何采用这种架构、训练又如何确定其中的参数，因此更适合作入门读物，而非完整的技术原理课。
+这篇图解指南介绍大语言模型如何接收提示、进行分词并逐步生成回答，同时涉及推理模型、工具调用和训练机制。社区评论认为其视觉呈现直观，但也指出文章较少解释这些机制为何如此设计、关键参数如何通过梯度学习得到，以及推理与工具调用的细节；另有评论询问单个词元能否表示多个词，以及这与 BPE 的字符—词元映射有何关系。现有条目未提供模型版本、基准成绩或定量实验结果，因此其实际意义在于作为理解 LLM 内部流程和提示基础的可视化入门材料，而非新的研究结论或性能比较。
 
 hackernews · jonathanhuang · 12月30日 16:38 · [社区讨论](https://news.ycombinator.com/item?id=51120884)
 {: .source-line}
 
-**「基本概念」** 理解这类图解，需要先区分分词和推理：分词是把文本切分为模型处理的 token，推理则是模型根据输入生成输出。评论者特别提醒，token 通常不是完整单词，也可能是单词的一部分、特殊字符或标点；文章主要展示处理流程的先后步骤，而非训练目标、架构选择或参数的学习过程。
-
-**「适用人群」** 如果目标是快速理解一次提示词往返大致经历哪些步骤，这篇图解可以作为入门材料；若想弄清模型为何这样工作或参数如何训练，则还需补充梯度训练、字节对编码（BPE）、工具调用及推理模型等内容。
-
-**「社区讨论」** 评论者称赞其视觉呈现，认为这种形式比传统教材更直观；另一名读者则认为文章只讲操作顺序，未解释模型为何这样构建以及其中的“魔法数字”如何学到，因而单靠它仍难形成完整理解。讨论还提出两个具体方向：一位读者询问 BPE 是否会把常一起出现的多个词合并为 token，另一位认为在推理模型时代，末尾重复指令的收益可能不再成立，并建议另文讨论工具调用与推理。
-
-**标签**: `#large-language-models`, `#tokenization`, `#model-inference`, `#technical-explainer`
+**标签**: `#large-language-models`, `#llm-foundations`, `#tokenization`, `#prompting`, `#model-internals`
 {: .tag-line}
 
 ---
 
-<a id="item-tech-news-9"></a>
-### [美国政府发布后量子密码迁移后续联合声明](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) ⭐️ 7.0/10
+## 开源项目与实用软件
 
-美国政府发布关于后量子密码学的后续联合声明，为准备迁移密码系统的组织提供更新后的官方指引。据所提供条目，新声明比此前公告更具体地说明了后量子算法类别，并在部分情况下涉及具体算法，但材料未列出算法名称、迁移期限或具体标准编号。该文件属于政策与规划指导，并不证明量子计算机已经能够攻破现有密码，也不构成漏洞已被实际利用的证据。
+<a id="item-software-1"></a>
+### [MinerU：将复杂文档转换为 LLM 就绪的 Markdown 与 JSON](https://github.com/opendatalab/MinerU) ⭐️ 8.0/10
 
-hackernews · ledoge · 12月30日 22:10 · [社区讨论](https://news.ycombinator.com/item?id=51125217)
+MinerU 是一个开源 Python 仓库，可将 PDF 和 Office 文档等复杂内容转换为适合大语言模型使用的 Markdown 与 JSON，面向智能体工作流。该项目登上 GitHub 日榜，累计获得 89,815 颗星，当日新增 403 颗星。来源信息未提供解析准确率、格式支持范围或部署限制，相关能力边界尚不明确。
+
+github · opendatalab · 12月31日 02:27
 {: .source-line}
 
-**「背景」** 后量子密码迁移涉及组织评估现有密码用途，并转向能够应对量子计算威胁的算法。此次文本是 USG 对此前相关公告的后续更新，旨在为密码规划和合规工作提供官方依据，而不是交付一种新的密码算法或实现。
-
-**「影响」** 负责密码迁移的组织现在可以依据官方后续声明核对候选算法类别及具体算法，而不必只依赖对上一份公告的传闻或推测。现有材料没有说明该声明如何改变 NIST 800-171 或 CMMC 2.0 下的 FIPS 要求，也没有给出新的强制截止日期，因此不能据此认定相关合规义务已经改变。
-
-**「社区讨论」** 社区对此次声明是否只是旧公告的重述存在分歧：LawnGnome 认为它更具体地说明了算法类别乃至具体算法，minimaltom 认为 DH 与配对方案得到了更集中的强调，而 jawns 仍将其视为重申。jawns 关于相关弱点已被主动利用的说法只是评论者推测，材料没有提供实证；alhirzel 则追问该声明将如何影响 NIST 800-171 和 CMMC 2.0 的 FIPS 加密要求。
-
-**标签**: `#post-quantum cryptography`, `#cryptographic migration`, `#government cybersecurity guidance`, `#FIPS compliance`
+**标签**: `#open-source`, `#document-processing`, `#pdf-parsing`, `#llm-tools`, `#agent-workflows`, `#python`
 {: .tag-line}
 
 ---
 
-<a id="item-tech-news-10"></a>
-### [40C3：通过转义序列识别终端模拟器](https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color) ⭐️ 7.0/10
+<a id="item-software-2"></a>
+### [Cursor 官方插件规范与插件仓库](https://github.com/cursor/plugins) ⭐️ 7.0/10
 
-这场 40C3 视频演讲把终端模拟器纳入设备指纹识别：通过发送数 KB 的定制转义序列，可依据 Unicode 字符宽度差异以及光标位置报告（CPR）的自动响应延迟，推断客户端使用的终端软件。演讲主张，通用的 xterm-256color 标识并不能消除这些实现差异，即使终端不主动自报身份，也可能因响应特征而被区分。现有材料未提供独立测量结果，也未说明演示中的指纹识别代码是否会开源；在线演示链接由评论者补充。
+Cursor 的 GitHub 仓库 cursor/plugins 提供插件规范和官方插件，主体使用 TypeScript，用于展示如何扩展该编程编辑器。仓库记录显示总星标数为 32,851，当日新增 2,574 颗星标。当前说明未列出具体功能、版本或发布时间，因此无法据此判断插件的能力范围或近期变更。
 
-hackernews · ryan-c · 12月30日 13:37 · [社区讨论](https://news.ycombinator.com/item?id=51118740)
+github · cursor · 12月31日 02:27
 {: .source-line}
 
-**「技术背景」** 终端通过转义序列协商颜色、光标移动等能力，而不同实现可以共享 xterm-256color 之类的兼容标识。指纹识别利用的是更细的实现层差异，例如 Unicode 字符宽度如何计算、CPR 请求多久自动返回，因此比单纯读取终端名称或能力声明多了一层行为信号。
+**标签**: `#developer-tools`, `#cursor`, `#plugins`, `#typescript`, `#open-source`
+{: .tag-line}
 
-**「对终端应用的影响」** 终端应用、SSH 服务或远程工具若据此推断客户端软件，就可能在用户未主动透露环境时细分其终端，使常规能力协商带上隐私相关的识别效果。评论者 nuc1e0n 认为，静默自动判断 256 色或 24 位 ANSI 支持既可能不可靠也会侵犯隐私，因此开发者宜区分必要的功能协商与额外指纹探测，并让用户知情选择。
+---
 
-**「社区讨论」** jquast 表示，其 ttyscan 项目可用独特的 Unicode 宽度识别终端，blessed 的 cpr-latency.py 也把 CPR 响应时延当作软件指标，这与演讲提出的两类方法直接对应。piekvorst 描述了不用常规终端模拟器、而把 /bin/sh 通过标准流连接到文本框的非典型设置；nuc1e0n 质疑自动探测的隐私性，Bender 询问演示代码是否开放，an-unknown 则给出了在线 dashboard 链接。
+<a id="item-software-3"></a>
+### [Agent Sprite Forge：用 Python 代理技能生成浏览器可玩的 2D 游戏](https://github.com/0x0funky/agent-sprite-forge) ⭐️ 7.0/10
 
-**标签**: `#terminal-emulators`, `#fingerprinting`, `#privacy`, `#escape-sequences`, `#security`
+Agent Sprite Forge 是一个 Python 项目，通过代理技能将请求转换为 2D 游戏素材，包括角色、动作和地图，并能进一步生成可在浏览器中游玩的完整游戏。它登上 GitHub 每日趋势榜，累计获得 14,880 个 Star，当日新增 2,326 个，显示出较高的社区关注度。该项目展示了将提示驱动的素材生成与可玩游戏原型制作整合起来的实践方式，但现有介绍未提供具体实现细节，且没有社区评论可供佐证。
+
+github · 0x0funky · 12月31日 02:27
+{: .source-line}
+
+**标签**: `#game-development`, `#agent-skills`, `#procedural-generation`, `#python`, `#open-source`
+{: .tag-line}
+
+---
+
+<a id="item-software-4"></a>
+### [Impeccable：面向编码代理的设计质量控制工具包](https://github.com/pbakaus/impeccable) ⭐️ 7.0/10
+
+Impeccable 是一款用 Rust 开发的开源工具包，通过设计词汇引导编码代理产出更精致、更有胆识的界面，并提供评审、批判与审计流程，以在发布前发现低质量的 AI 生成结果。GitHub 数据显示，该仓库累计获得 134,081 个 Star，当天新增 1,065 个 Star。当前资料未提供具体版本或发布信息，也没有社区评论可供验证，因此无法据此判断实际效果或发布节奏。
+
+github · pbakaus · 12月31日 02:27
+{: .source-line}
+
+**标签**: `#developer-tools`, `#coding-agents`, `#code-review`, `#design-quality`, `#open-source`, `#rust`
+{: .tag-line}
+
+---
+
+<a id="item-software-5"></a>
+### [RAGFlow 登顶 GitHub 日趋势榜，累计获 97,250 个 Star](https://github.com/infiniflow/ragflow) ⭐️ 7.0/10
+
+RAGFlow 是一个使用 Go 编写的开源智能体原生 RAG 引擎，并已扩展为上下文基础设施，在 GitHub 日趋势榜中受到关注。项目累计获得 97,250 个 Star，当日新增 635 个，体现出较高的社区关注度。当前证据仅包括仓库描述和趋势榜数据，且没有社区评论，尚不足以证明该项目实现了突破性技术进展。
+
+github · infiniflow · 12月31日 02:27
+{: .source-line}
+
+**标签**: `#open-source`, `#rag`, `#retrieval-augmented-generation`, `#ai-infrastructure`, `#context-engineering`, `#go`
+{: .tag-line}
+
+---
+
+## 科学新发现
+
+<a id="item-science-news-1"></a>
+### [TB 26-11：用于高氧环境的机织织物](https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/) ⭐️ 6.0/10
+
+NASA 技术报告 TB 26-11 公布了一种商用现成（COTS）机织织物（Jaguar 220 灰色斜纹布，由西班牙 Techs Santanderina 生产）的可燃性与放气测试结果，该织物成分为 93% Teijin Aramid Teijinconex® Dope Dyed 纤维、5% Teijin Aramid Twaron® 和 2% 抗静电纤维。在 8.2 psia 压力下按 NASA-STD-6001B Test 1 进行屏蔽 J 配置与边缘点燃配置测试，其最大氧浓度（MOC）分别达到 43% 和 37%，即在 37% 氧气、8.2 psi 条件下通过可燃性测试，并另行按 NASA-STD-6001B Test 7 完成放气测试。相关工作面向未来月球与火星乘员任务计划采用的高氧环境（可缩短舱外活动前的预吸氧时间），该环境提高了舱内燃烧风险，因而需要防火性能更优的纺织品；NASA 工程与安全中心（NESC）推动的策略正在由约翰逊航天中心与月球基地项目实施，第一阶段即为筛选 COTS 纺织品。报告同时指出，这些结果仅用于筛选软硬件材料候选，最终可燃性能取决于终端产品的其他部件，必须在最终构型下测试，且纱线规格、纤维混纺比例、织物重量、织造方式、颜色、缝纫与辅料等变化均可能影响可燃性，具体性能仍待验证。
+
+rss · NASA · 12月30日 19:07
+{: .source-line}
+
+**标签**: `#materials-science`, `#textile-testing`, `#fire-safety`, `#space-exploration`, `#NASA`
 {: .tag-line}
 
 ---

@@ -1,6 +1,6 @@
 theme: jekyll-theme-cayman
-title: Horizon 中文科技日报
-description: 每天精选 AI、开源项目与软件工程动态
+title: Horizon 中文日报
+description: 每日精选 AI 前沿、开源项目与实用软件、财经与投资、科学新发现
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
 url: "https://skberlee.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 

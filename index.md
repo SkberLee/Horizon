@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 中文科技日报
+title: 中文日报
 ---
 
 # Horizon
