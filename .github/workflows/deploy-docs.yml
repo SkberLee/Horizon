@@ -1,37 +1,77 @@
-name: Deploy Docs
-
+name: Horizon Daily
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'skills/horizon/**', 'LICENSE', 'scripts/pages-language-index.sh', '.github/workflows/deploy-docs.yml']
+    paths: ['docs/**', '.github/workflows/deploy-docs.yml']
+  schedule:
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: horizon-pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
+      - uses: actions/checkout@v6
+      - name: Restore archived posts
+        run: |
+          if git ls-remote --exit-code origin refs/heads/gh-pages; then
+            git fetch --depth=1 origin gh-pages
+            if git cat-file -e FETCH_HEAD:_posts; then
+              git archive FETCH_HEAD _posts | tar -x -C docs
+            fi
+          fi
       - name: Package Horizon skill
         run: |
           mkdir -p docs/downloads
-          git archive --format=zip --prefix=horizon/ --add-file=LICENSE \
-            --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
-
-      - name: Prepare monthly language indexes
-        run: bash scripts/pages-language-index.sh --include-published
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+          git archive --format=zip --prefix=horizon/ --add-file=LICENSE --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        if: github.event_name != 'push'
+        with:
+          version: '0.11.26'
+      - name: Generate Chinese briefing
+        if: github.event_name != 'push'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "::warning::DEEPSEEK_API_KEY is missing. Publishing the archive only."
+            exit 0
+          fi
+          cp data/config.github.json data/config.json
+          uv run --frozen horizon --hours 24
+      - run: bash scripts/pages-language-index.sh
+      - uses: peaceiris/actions-gh-pages@v4
+        if: github.event_name != 'push' && hashFiles('docs/_posts/*.md') != ''
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs
           keep_files: true
           publish_branch: gh-pages
           enable_jekyll: true
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
